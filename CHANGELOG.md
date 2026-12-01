@@ -11,3 +11,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Phase 0: Inicialización del repositorio Git, proyecto Plane EIS, estados del tablero (Review), y documentación base (SPEC.md, PLAN.md, CLAUDE.md, filemap.md, TASKS.md, CHANGELOG.md).
 - TASK-01: Inicializado workspace TypeScript/Yarn con ESLint, Prettier, Vitest y estructura de directorios.
 - TASK-02: Modelo de dominio canónico (Product, Order, Inventory, SyncEvent, WebhookEvent), interfaces de puertos (repositorios y adaptadores), errores de dominio tipados y reglas puras con tests unitarios.
+- TASK-03: Capa de persistencia con Prisma 5 y PostgreSQL: esquema completo (Product, ProductVariant, Order, Inventory, SyncEvent, WebhookEvent), migración inicial con índices y restricciones de unicidad, cinco repositorios implementando los puertos del dominio, y tests de integración con skip graceful cuando DATABASE_URL_TEST no está configurado.

@@ -9,11 +9,17 @@
     "start": "node dist/index.js",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "test:watch": "vitest",
     "lint": "eslint . && tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@prisma/client": "5",
     "zod": "^3.23.8"
   },
   "devDependencies": {
@@ -25,6 +31,7 @@
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^9.1.0",
     "prettier": "^3.3.0",
+    "prisma": "5",
     "tsx": "^4.16.0",
     "typescript": "^5.5.0",
     "typescript-eslint": "^8.0.0",
@@ -32,5 +39,13 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependenciesMeta": {
+    "@prisma/client@5.22.0": {
+      "unplugged": true
+    },
+    "prisma@5.22.0": {
+      "unplugged": true
+    }
   }
 }

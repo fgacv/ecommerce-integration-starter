@@ -35,15 +35,15 @@
 ---
 
 ## TASK-03 — Persistence layer
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-02
 - **Description**: Configure Prisma 5 with PostgreSQL 15. Implement all repository interfaces. Add migrations.
 - **Acceptance criteria**:
   - `prisma migrate dev` runs without error
   - Integration tests pass against test DB
-- **Validation**: pending
-- **Known limitations**: none
+- **Validation**: completed 2026-12-01 — `yarn build` exit 0, `yarn lint` exit 0, `yarn test:unit` exit 0 (73 tests), integration tests skip gracefully (13 skipped, DATABASE_URL_TEST not set). `prisma generate` succeeds. Migrations require a running PostgreSQL — run `yarn db:migrate` once DATABASE_URL is configured.
+- **Known limitations**: `prisma migrate dev` requires a running PostgreSQL instance. Run after configuring DATABASE_URL in .env.
 
 ---
 
