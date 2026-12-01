@@ -62,7 +62,7 @@
 ---
 
 ## TASK-05 — Mock ERP and demonstration adapters
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Medium
 - **Dependencies**: TASK-02, TASK-03
 - **Description**: In-memory mock ERP and simulated ecommerce adapter. Synthetic seed data. Demo script.
