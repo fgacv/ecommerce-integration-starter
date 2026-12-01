@@ -9,6 +9,7 @@ export default defineConfig({
       DATABASE_URL: 'postgresql://test:test@localhost:5432/test',
       ADMIN_TOKEN: 'test-admin-token-16chars',
       NODE_ENV: 'test',
+      REDIS_URL: 'redis://localhost:6379',
     },
     coverage: {
       provider: 'v8',

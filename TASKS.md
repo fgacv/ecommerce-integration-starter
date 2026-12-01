@@ -114,14 +114,14 @@
 ---
 
 ## TASK-09 — Asynchronous processing
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-03, TASK-04
 - **Description**: BullMQ queues for sync jobs. Processors with retry, dead-letter, failure tracking. Graceful shutdown.
 - **Acceptance criteria**:
   - Workers start and process jobs
   - `yarn test:unit` exits 0
-- **Validation**: pending
+- **Validation**: 186 tests passing (`yarn test:unit`), `yarn build` and `yarn lint` both clean
 - **Known limitations**: none
 
 ---

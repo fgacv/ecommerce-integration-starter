@@ -17,3 +17,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - TASK-06: ShopifyAdapter implementando EcommerceAdapter con GraphQL API v2024-01, paginación, retry con backoff en rate-limit y documentación de integración.
 - TASK-07: WooCommerceAdapter implementando EcommerceAdapter con REST API v3, OAuth 1.0a HMAC-SHA256, paginación automática y documentación de integración.
 - TASK-08: Endpoints de webhook con verificación HMAC-SHA256 (Shopify y WooCommerce), deduplicación idempotente por externalId y persistencia de WebhookEvent.
+- TASK-09: Workers asincrónicos con BullMQ 5: colas sync-products, sync-orders, sync-inventory y replay-failed; processors con SyncEvent tracking (processing → success/failed); retry policy de 3 intentos con backoff exponencial base 1s; graceful shutdown en SIGTERM/SIGINT; scheduler centralizado; tests unitarios con BullMQ mockeado.
