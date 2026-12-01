@@ -1,5 +1,6 @@
 import Fastify, {type FastifyInstance, type FastifyRequest} from 'fastify';
 import cors from '@fastify/cors';
+import rateLimitPlugin from '@fastify/rate-limit';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import {env} from '../config/env.js';
@@ -26,6 +27,25 @@ export async function buildServer(deps?: ServerDeps): Promise<FastifyInstance> {
   const fastify = Fastify({
     logger: {
       level: env.LOG_LEVEL,
+      serializers: {
+        req(req) {
+          return {
+            method: req.method,
+            url: req.url,
+            correlationId: req.headers['x-correlation-id'],
+          };
+        },
+      },
+      redact: {
+        paths: [
+          'req.headers.authorization',
+          'req.body.password',
+          'req.body.accessToken',
+          'req.body.secret',
+          'req.body.cardNumber',
+        ],
+        censor: '[REDACTED]',
+      },
     },
   });
 
@@ -47,6 +67,14 @@ export async function buildServer(deps?: ServerDeps): Promise<FastifyInstance> {
 
   // Plugins
   await fastify.register(cors, {origin: true});
+  await fastify.register(rateLimitPlugin, {
+    max: 100,
+    timeWindow: '1 minute',
+    skipOnError: false,
+    keyGenerator: (req) => req.ip,
+    // Skip rate limiting in test environment to allow inject() calls freely
+    allowList: () => env.NODE_ENV === 'test',
+  });
   await fastify.register(correlationIdPlugin);
 
   // OpenAPI

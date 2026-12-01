@@ -140,7 +140,7 @@
 ---
 
 ## TASK-11 — Observability and operational security
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Medium
 - **Dependencies**: TASK-04, TASK-09
 - **Description**: Pino structured logging, correlation IDs, rate limiting, admin auth, sensitive data redaction.
@@ -148,7 +148,7 @@
   - Admin endpoints return 401 without bearer token
   - Log output is structured JSON with no sensitive fields
   - `yarn test` exits 0
-- **Validation**: pending
+- **Validation**: 211 tests pass (`yarn test:unit`); `yarn build` and `yarn lint` exit 0
 - **Known limitations**: none
 
 ---

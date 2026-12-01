@@ -577,6 +577,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fastify/rate-limit@npm:^11.3.0":
+  version: 11.3.0
+  resolution: "@fastify/rate-limit@npm:11.3.0"
+  dependencies:
+    "@lukeed/ms": "npm:^2.0.2"
+    fastify-plugin: "npm:^6.0.0"
+    ip-address: "npm:^10.2.0"
+    toad-cache: "npm:^3.7.0"
+  checksum: 10c0/272266290a8816a57faa799f77c81bd2d9dcc141ca703140194fa574cb86dec935adeae67edb29d7f3cfe88e3a95c025ffd710e9703391eadfa9938e784bfb6d
+  languageName: node
+  linkType: hard
+
 "@fastify/send@npm:^4.2.0":
   version: 4.2.1
   resolution: "@fastify/send@npm:4.2.1"
@@ -1816,6 +1828,7 @@ __metadata:
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     "@fastify/cors": "npm:^11.4.3"
+    "@fastify/rate-limit": "npm:^11.3.0"
     "@fastify/swagger": "npm:^9.9.5"
     "@fastify/swagger-ui": "npm:^6.1.5"
     "@prisma/client": "npm:5"
@@ -2609,6 +2622,13 @@ __metadata:
     redis-parser: "npm:3.0.0"
     standard-as-callback: "npm:2.1.0"
   checksum: 10c0/a8b27043cf2c045dfc93f40a32ce24cf9f8b57799a37f4234c4b925c365ccf131629590f94a512f546fda2ba8ed034009c94c4933ecd44c50bc166636d929fd6
+  languageName: node
+  linkType: hard
+
+"ip-address@npm:^10.2.0":
+  version: 10.7.7
+  resolution: "ip-address@npm:10.7.7"
+  checksum: 10c0/e5a26726370aeea07c096fd996ad27cf34e73854e866c0ef06239af4b00d418e44b1608cbc5cd1101e247ffbd2c0c3fb03cc103a162c79a5d43769c0e9d0921c
   languageName: node
   linkType: hard
 
