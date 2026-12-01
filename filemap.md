@@ -18,6 +18,8 @@ Update this file whenever you add, move, or remove directories or significant fi
 ├── .dockerignore             # Docker build exclusions
 ├── .prettierrc               # Prettier config
 ├── .yarnrc.yml               # Yarn Berry config (nodeLinker: node-modules)
+├── eslint.config.mjs         # ESLint flat config (ESLint 9+)
+├── vitest.config.ts          # Vitest test runner config
 ├── CLAUDE.md                 # Build/test/run commands and conventions (this project)
 ├── README.md                 # Project overview, quickstart, architecture diagram
 ├── CONTRIBUTING.md           # Local setup, commit conventions, MR workflow
@@ -34,7 +36,8 @@ Update this file whenever you add, move, or remove directories or significant fi
 src/
 ├── config/
 │   ├── env.ts          # Env validation with zod; single source of truth for all process.env
-│   └── container.ts    # Dependency injection container
+│   ├── container.ts    # Dependency injection container
+│   └── prisma.ts       # Prisma client singleton
 ├── domain/
 │   ├── entities/       # Canonical ecommerce types (Product, Order, Inventory, etc.)
 │   ├── errors/         # Domain error classes
@@ -43,16 +46,15 @@ src/
 ├── adapters/
 │   ├── shopify/        # Shopify Admin GraphQL adapter (v2024-01)
 │   ├── woocommerce/    # WooCommerce REST v3 adapter with OAuth 1.0a
-│   └── mock-erp/       # In-memory mock ERP for demos and tests
+│   ├── mock-erp/       # In-memory mock ERP for demos and tests
+│   └── mock-ecommerce/ # In-memory mock ecommerce adapter for demos and tests
 ├── api/
 │   ├── server.ts       # Fastify server factory
 │   ├── routes/         # Route registrations per domain area
 │   ├── handlers/       # Request handlers (thin; delegate to use-cases)
-│   ├── middleware/      # Auth, rate-limit, error handler, correlation-id
-│   └── schemas/        # JSON Schema / Zod schemas for request validation
+│   └── middleware/     # Auth, rate-limit, error handler, correlation-id
 ├── repositories/
-│   ├── prisma/         # Prisma-backed implementations of domain ports
-│   └── redis/          # Redis-backed stores (idempotency keys, job state)
+│   └── prisma/         # Prisma-backed implementations of domain ports
 ├── workers/
 │   ├── queues.ts       # BullMQ queue definitions (sync-products, sync-orders, sync-inventory, replay-failed)
 │   ├── processors/     # Job processor functions (one per job type)
@@ -68,8 +70,7 @@ src/
 ## prisma/
 ```
 prisma/
-├── schema.prisma       # Prisma data model
-└── migrations/         # Auto-generated migration SQL files
+└── schema.prisma       # Prisma data model (migrations run via yarn db:migrate)
 ```
 
 ## tests/

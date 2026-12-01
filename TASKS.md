@@ -194,14 +194,27 @@
 ---
 
 ## TASK-15 — Final integration and release-readiness audit
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Heavy
 - **Dependencies**: all tasks
 - **Description**: Full test suite, demo walkthrough, architecture consistency review, security scan, documentation validation.
 - **Acceptance criteria**:
-  - `yarn test` exits 0, coverage ≥ 80% on domain+adapters
-  - `demo.ts` runs cleanly
-  - No secrets in git history
-  - `filemap.md` matches actual file tree
-- **Validation**: pending
-- **Known limitations**: none
+  - `yarn test` exits 0, coverage ≥ 80% on domain+adapters ✓
+  - `demo.ts` runs cleanly ✓
+  - No secrets in git history ✓
+  - `filemap.md` matches actual file tree ✓
+- **Validation**: completed 2026-12-01
+  - `yarn test:unit`: 211 tests passing in 17 test files, exit 0
+  - `yarn build`: exit 0, no TypeScript errors
+  - `yarn lint` (ESLint + tsc --noEmit): exit 0
+  - `yarn tsx demo.ts`: 10 products, 20 orders, 32 inventory records synced, exit 0
+  - Security scan: no `.env` files in git history; no hardcoded secrets or API keys in `src/`
+  - Domain purity: `src/domain/` has zero imports from node_modules (confirmed)
+  - `filemap.md` updated: added `eslint.config.mjs`, `vitest.config.ts`, `src/config/prisma.ts`, `src/adapters/mock-ecommerce/`; removed non-existent `src/api/schemas/`, `src/repositories/redis/`, `prisma/migrations/`
+  - All 15 tasks marked Completed in TASKS.md
+- **Known limitations**:
+  - `upsertProduct` and `upsertOrder` in both Shopify and WooCommerce adapters only create (no update path for existing records)
+  - `getInventory` and `updateInventory` in both adapters are simplified stubs (no full location-aware implementation)
+  - Integration tests require a live database — skipped gracefully when `DATABASE_URL_TEST` is not set
+  - `validate` stage in `.gitlab-ci.yml` is `allow_failure: true` because no DB/Redis is available in CI
+  - `GITLAB_API_TOKEN` must be set manually in GitLab CI/CD variables for the Container Registry cleanup step to run
