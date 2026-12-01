@@ -100,7 +100,7 @@
 ---
 
 ## TASK-08 — Webhook ingestion and security
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-04, TASK-06, TASK-07
 - **Description**: Webhook endpoints with HMAC verification, idempotency, event persistence, job enqueueing.
@@ -108,7 +108,7 @@
   - Invalid signature → 401
   - Duplicate event → 200, not re-processed
   - `yarn test` exits 0
-- **Validation**: pending
+- **Validation**: `yarn build` clean, `yarn lint` clean, `yarn test:unit` 176/176 passed
 - **Known limitations**: none
 
 ---

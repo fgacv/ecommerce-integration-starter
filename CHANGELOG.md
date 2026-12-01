@@ -16,3 +16,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - TASK-05: MockErpAdapter y MockEcommerceAdapter in-memory con seed de 10 productos y 20 órdenes; script demo.ts para sincronización sin credenciales reales.
 - TASK-06: ShopifyAdapter implementando EcommerceAdapter con GraphQL API v2024-01, paginación, retry con backoff en rate-limit y documentación de integración.
 - TASK-07: WooCommerceAdapter implementando EcommerceAdapter con REST API v3, OAuth 1.0a HMAC-SHA256, paginación automática y documentación de integración.
+- TASK-08: Endpoints de webhook con verificación HMAC-SHA256 (Shopify y WooCommerce), deduplicación idempotente por externalId y persistencia de WebhookEvent.

@@ -1,18 +1,48 @@
-import Fastify, {type FastifyInstance} from 'fastify';
+import Fastify, {type FastifyInstance, type FastifyRequest} from 'fastify';
 import cors from '@fastify/cors';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import {env} from '../config/env.js';
+import {buildContainer} from '../config/container.js';
+import type {WebhookEventRepository} from '../domain/ports/repositories.js';
 import correlationIdPlugin from './middleware/correlation-id.js';
 import {registerErrorHandler} from './middleware/error-handler.js';
 import healthRoutes from './routes/health.js';
+import webhookRoutes from './routes/webhooks.js';
 
-export async function buildServer(): Promise<FastifyInstance> {
+// Extend FastifyRequest to carry the raw request body for HMAC verification.
+declare module 'fastify' {
+  interface FastifyRequest {
+    rawBody?: Buffer;
+  }
+}
+
+export interface ServerDeps {
+  webhookEvents?: WebhookEventRepository;
+}
+
+export async function buildServer(deps?: ServerDeps): Promise<FastifyInstance> {
   const fastify = Fastify({
     logger: {
       level: env.LOG_LEVEL,
     },
   });
+
+  // Raw body capture: replace the default JSON parser so webhook handlers can
+  // verify HMAC signatures against the unmodified bytes that arrived.
+  fastify.addContentTypeParser(
+    'application/json',
+    {parseAs: 'buffer'},
+    (req: FastifyRequest, body: Buffer, done: (err: Error | null, body?: unknown) => void) => {
+      try {
+        const json: unknown = JSON.parse(body.toString('utf8'));
+        req.rawBody = body;
+        done(null, json);
+      } catch (err) {
+        done(err as Error, undefined);
+      }
+    },
+  );
 
   // Plugins
   await fastify.register(cors, {origin: true});
@@ -26,7 +56,10 @@ export async function buildServer(): Promise<FastifyInstance> {
         version: '1.0.0',
         description: 'API for syncing ecommerce platforms with ERP systems',
       },
-      tags: [{name: 'System', description: 'Health and readiness endpoints'}],
+      tags: [
+        {name: 'System', description: 'Health and readiness endpoints'},
+        {name: 'Webhooks', description: 'Webhook ingestion endpoints'},
+      ],
     },
   });
   await fastify.register(swaggerUi, {
@@ -36,8 +69,14 @@ export async function buildServer(): Promise<FastifyInstance> {
   // Error handler
   registerErrorHandler(fastify);
 
+  // Resolve dependencies: use injected overrides (useful in tests) or build a
+  // real container that connects to the configured database.
+  const container = buildContainer();
+  const webhookEvents = deps?.webhookEvents ?? container.webhookEvents;
+
   // Routes
   await fastify.register(healthRoutes);
+  await fastify.register(webhookRoutes, {webhookEvents});
 
   return fastify;
 }
