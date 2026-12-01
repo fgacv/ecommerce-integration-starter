@@ -22,14 +22,14 @@
 ---
 
 ## TASK-02 — Domain model and integration contracts
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-01
 - **Description**: Define canonical ecommerce entities, port interfaces, domain errors, and pure domain rules in `src/domain/`. Zero library imports.
 - **Acceptance criteria**:
-  - All entities, ports, and errors defined
-  - `yarn test:unit` exits 0
-- **Validation**: pending
+  - All entities, ports, and errors defined ✓
+  - `yarn test:unit` exits 0 ✓
+- **Validation**: yarn test:unit exit 0, all domain tests pass (73 tests in 3 files)
 - **Known limitations**: none
 
 ---
