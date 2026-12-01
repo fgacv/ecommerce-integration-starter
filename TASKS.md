@@ -75,15 +75,15 @@
 ---
 
 ## TASK-06 — Shopify integration
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-02, TASK-03, TASK-04
 - **Description**: Shopify Admin GraphQL adapter with entity mapping, rate-limit retry, error handling.
 - **Acceptance criteria**:
-  - `yarn test:unit` exits 0 (msw mocks)
-  - Full field mapping documented
-- **Validation**: pending
-- **Known limitations**: requires real Shopify credentials for E2E
+  - `yarn test:unit` exits 0 (msw mocks) ✓
+  - Full field mapping documented ✓
+- **Validation**: completed 2026-12-01 — `yarn build` exit 0, `yarn lint` exit 0, `yarn test:unit` exit 0 (138 tests: 121 existing + 17 new Shopify tests). ShopifyAdapter implements EcommerceAdapter with GraphQL API v2024-01, pagination, exponential backoff retry on 429, and full field mapping documented in `docs/integrations/shopify.md`.
+- **Known limitations**: requires real Shopify credentials for E2E; `upsertProduct` only creates (no update path); `getInventory`/`updateInventory` are stubs pending full location-aware implementation.
 
 ---
 
