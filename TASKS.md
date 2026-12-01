@@ -180,15 +180,15 @@
 ---
 
 ## TASK-14 — Documentation and repository presentation
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Medium
 - **Dependencies**: TASK-10, TASK-11, TASK-12, TASK-13
 - **Description**: Professional README with SVG banner and Mermaid diagram. ADRs. CONTRIBUTING.md. SECURITY.md.
 - **Acceptance criteria**:
-  - 5-minute quickstart works
-  - All ADRs present
-  - Mermaid diagram renders
-- **Validation**: pending
+  - 5-minute quickstart works ✓
+  - All ADRs present ✓
+  - Mermaid diagram renders ✓
+- **Validation**: completed 2026-12-01 — README con diagrama Mermaid de arquitectura hexagonal, 4 ADRs, CONTRIBUTING.md, SECURITY.md, filemap.md actualizado. `yarn build` exit 0, `yarn test:unit` 211 tests passing.
 - **Known limitations**: none
 
 ---
