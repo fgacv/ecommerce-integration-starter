@@ -1,0 +1,207 @@
+# TASKS.md — Ecommerce Integration Starter
+
+## Status legend
+- [ ] Pending
+- [~] In Progress
+- [x] Completed
+
+---
+
+## TASK-01 — Project foundation
+- **Status**: [ ] Pending
+- **Tier**: Light
+- **Dependencies**: none
+- **Description**: Initialize Node.js 20, TypeScript 5.5, Yarn Berry workspace. Configure ESLint, Prettier, Vitest. Establish `src/` directory skeleton. Configure `.env.example`. Add LICENSE (MIT) and gitignore.
+- **Acceptance criteria**:
+  - `yarn lint` exits 0
+  - `yarn build` exits 0
+  - Directory structure matches `filemap.md`
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-02 — Domain model and integration contracts
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-01
+- **Description**: Define canonical ecommerce entities, port interfaces, domain errors, and pure domain rules in `src/domain/`. Zero library imports.
+- **Acceptance criteria**:
+  - All entities, ports, and errors defined
+  - `yarn test:unit` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-03 — Persistence layer
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-02
+- **Description**: Configure Prisma 5 with PostgreSQL 15. Implement all repository interfaces. Add migrations.
+- **Acceptance criteria**:
+  - `prisma migrate dev` runs without error
+  - Integration tests pass against test DB
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-04 — HTTP API foundation
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-01
+- **Description**: Configure Fastify 4 with DI container, env validation, health/ready endpoints, error handling, OpenAPI docs.
+- **Acceptance criteria**:
+  - `GET /health` returns `{"status":"ok"}`
+  - `GET /docs` returns OpenAPI JSON
+  - `yarn test` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-05 — Mock ERP and demonstration adapters
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-02, TASK-03
+- **Description**: In-memory mock ERP and simulated ecommerce adapter. Synthetic seed data. Demo script.
+- **Acceptance criteria**:
+  - `ts-node demo.ts` runs without real credentials
+  - Contract tests pass
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-06 — Shopify integration
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-02, TASK-03, TASK-04
+- **Description**: Shopify Admin GraphQL adapter with entity mapping, rate-limit retry, error handling.
+- **Acceptance criteria**:
+  - `yarn test:unit` exits 0 (msw mocks)
+  - Full field mapping documented
+- **Validation**: pending
+- **Known limitations**: requires real Shopify credentials for E2E
+
+---
+
+## TASK-07 — WooCommerce integration
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-02, TASK-03, TASK-04
+- **Description**: WooCommerce REST v3 adapter with OAuth 1.0a, pagination, entity mapping.
+- **Acceptance criteria**:
+  - `yarn test:unit` exits 0 (msw mocks)
+- **Validation**: pending
+- **Known limitations**: requires real WooCommerce store for E2E
+
+---
+
+## TASK-08 — Webhook ingestion and security
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-04, TASK-06, TASK-07
+- **Description**: Webhook endpoints with HMAC verification, idempotency, event persistence, job enqueueing.
+- **Acceptance criteria**:
+  - Invalid signature → 401
+  - Duplicate event → 200, not re-processed
+  - `yarn test` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-09 — Asynchronous processing
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-03, TASK-04
+- **Description**: BullMQ queues for sync jobs. Processors with retry, dead-letter, failure tracking. Graceful shutdown.
+- **Acceptance criteria**:
+  - Workers start and process jobs
+  - `yarn test:unit` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-10 — Integration workflows
+- **Status**: [ ] Pending
+- **Tier**: Careful
+- **Dependencies**: TASK-06, TASK-07, TASK-08, TASK-09
+- **Description**: Order, inventory, product sync workflows. Trigger endpoints. Sync history API.
+- **Acceptance criteria**:
+  - E2E demo runs all three sync types with mock adapters
+  - `yarn test` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-11 — Observability and operational security
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-04, TASK-09
+- **Description**: Pino structured logging, correlation IDs, rate limiting, admin auth, sensitive data redaction.
+- **Acceptance criteria**:
+  - Admin endpoints return 401 without bearer token
+  - Log output is structured JSON with no sensitive fields
+  - `yarn test` exits 0
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-12 — Containerization
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-01
+- **Description**: Multi-stage Dockerfile, docker-compose for dev and test, health checks.
+- **Acceptance criteria**:
+  - `docker compose up --build` starts cleanly
+  - `GET /health` returns 200 from container
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-13 — CI/CD pipeline (GitLab CI)
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-01
+- **Description**: `.gitlab-ci.yml` with security, quality, test, build, validate stages. Registry cleanup.
+- **Acceptance criteria**:
+  - Pipeline passes on push to `main`
+  - Container Registry cleanup configured
+- **Validation**: pending
+- **Known limitations**: requires `friday` runner to be online
+
+---
+
+## TASK-14 — Documentation and repository presentation
+- **Status**: [ ] Pending
+- **Tier**: Medium
+- **Dependencies**: TASK-10, TASK-11, TASK-12, TASK-13
+- **Description**: Professional README with SVG banner and Mermaid diagram. ADRs. CONTRIBUTING.md. SECURITY.md.
+- **Acceptance criteria**:
+  - 5-minute quickstart works
+  - All ADRs present
+  - Mermaid diagram renders
+- **Validation**: pending
+- **Known limitations**: none
+
+---
+
+## TASK-15 — Final integration and release-readiness audit
+- **Status**: [ ] Pending
+- **Tier**: Heavy
+- **Dependencies**: all tasks
+- **Description**: Full test suite, demo walkthrough, architecture consistency review, security scan, documentation validation.
+- **Acceptance criteria**:
+  - `yarn test` exits 0, coverage ≥ 80% on domain+adapters
+  - `demo.ts` runs cleanly
+  - No secrets in git history
+  - `filemap.md` matches actual file tree
+- **Validation**: pending
+- **Known limitations**: none
