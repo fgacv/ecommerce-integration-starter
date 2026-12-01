@@ -48,16 +48,16 @@
 ---
 
 ## TASK-04 — HTTP API foundation
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Medium
 - **Dependencies**: TASK-01
 - **Description**: Configure Fastify 4 with DI container, env validation, health/ready endpoints, error handling, OpenAPI docs.
 - **Acceptance criteria**:
-  - `GET /health` returns `{"status":"ok"}`
-  - `GET /docs` returns OpenAPI JSON
-  - `yarn test` exits 0
-- **Validation**: pending
-- **Known limitations**: none
+  - `GET /health` returns `{"status":"ok"}` ✓
+  - `GET /docs` returns OpenAPI JSON ✓
+  - `yarn test` exits 0 ✓
+- **Validation**: completed 2026-12-01
+- **Known limitations**: Integration tests for /ready require a live PostgreSQL; they are skipped in CI without DB.
 
 ---
 
