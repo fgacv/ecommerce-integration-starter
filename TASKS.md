@@ -8,16 +8,16 @@
 ---
 
 ## TASK-01 — Project foundation
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Light
 - **Dependencies**: none
 - **Description**: Initialize Node.js 20, TypeScript 5.5, Yarn Berry workspace. Configure ESLint, Prettier, Vitest. Establish `src/` directory skeleton. Configure `.env.example`. Add LICENSE (MIT) and gitignore.
 - **Acceptance criteria**:
-  - `yarn lint` exits 0
-  - `yarn build` exits 0
-  - Directory structure matches `filemap.md`
-- **Validation**: pending
-- **Known limitations**: none
+  - `yarn lint` exits 0 ✓
+  - `yarn build` exits 0 ✓
+  - Directory structure matches `filemap.md` ✓
+- **Validation**: completed 2026-12-01
+- **Known limitations**: `yarn test:unit` exits 1 when no test files exist (expected until TASK-02+)
 
 ---
 
