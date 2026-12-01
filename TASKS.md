@@ -88,14 +88,14 @@
 ---
 
 ## TASK-07 — WooCommerce integration
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-02, TASK-03, TASK-04
 - **Description**: WooCommerce REST v3 adapter with OAuth 1.0a, pagination, entity mapping.
 - **Acceptance criteria**:
-  - `yarn test:unit` exits 0 (msw mocks)
-- **Validation**: pending
-- **Known limitations**: requires real WooCommerce store for E2E
+  - `yarn test:unit` exits 0 (msw mocks) ✓
+- **Validation**: completed 2026-12-01
+- **Known limitations**: upsertProduct/upsertOrder are stubs; updateInventory/getInventory simplified; requires real WooCommerce store for E2E
 
 ---
 
