@@ -127,7 +127,7 @@
 ---
 
 ## TASK-10 — Integration workflows
-- **Status**: [ ] Pending
+- **Status**: [x] Completed
 - **Tier**: Careful
 - **Dependencies**: TASK-06, TASK-07, TASK-08, TASK-09
 - **Description**: Order, inventory, product sync workflows. Trigger endpoints. Sync history API.

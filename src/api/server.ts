@@ -9,6 +9,7 @@ import correlationIdPlugin from './middleware/correlation-id.js';
 import {registerErrorHandler} from './middleware/error-handler.js';
 import healthRoutes from './routes/health.js';
 import webhookRoutes from './routes/webhooks.js';
+import syncRoutes from './routes/sync.js';
 
 // Extend FastifyRequest to carry the raw request body for HMAC verification.
 declare module 'fastify' {
@@ -77,6 +78,7 @@ export async function buildServer(deps?: ServerDeps): Promise<FastifyInstance> {
   // Routes
   await fastify.register(healthRoutes);
   await fastify.register(webhookRoutes, {webhookEvents});
+  await fastify.register(syncRoutes, {syncEvents: container.syncEvents});
 
   return fastify;
 }

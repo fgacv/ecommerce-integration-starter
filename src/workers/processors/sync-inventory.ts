@@ -1,9 +1,18 @@
 import {Worker} from 'bullmq';
 import type {Job} from 'bullmq';
 import {connection, type SyncJobData} from '../queues.js';
-import type {SyncEventRepository} from '../../domain/ports/repositories.js';
+import type {SyncEventRepository, InventoryRepository} from '../../domain/ports/repositories.js';
+import {MockErpAdapter} from '../../adapters/mock-erp/index.js';
+import {MockEcommerceAdapter} from '../../adapters/mock-ecommerce/index.js';
+import {syncInventory} from '../../workflows/index.js';
 
-export function createSyncInventoryWorker(syncEvents: SyncEventRepository) {
+export function createSyncInventoryWorker(
+  syncEvents: SyncEventRepository,
+  inventory: InventoryRepository,
+) {
+  const erp = new MockErpAdapter();
+  const ecommerce = new MockEcommerceAdapter();
+
   return new Worker<SyncJobData>(
     'sync-inventory',
     async (job: Job<SyncJobData>) => {
@@ -16,8 +25,10 @@ export function createSyncInventoryWorker(syncEvents: SyncEventRepository) {
       });
 
       try {
-        // Actual sync logic lives in TASK-10 workflows; this processor is a placeholder
-        // that marks success. TASK-10 will replace the body with real sync calls.
+        await syncInventory(
+          {source: job.data.source, externalId: job.data.externalId},
+          {erp, ecommerce, inventory},
+        );
         await syncEvents.updateStatus(event.id, 'success');
       } catch (err) {
         await syncEvents.updateStatus(

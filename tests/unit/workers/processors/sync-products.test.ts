@@ -1,5 +1,5 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest';
-import type {SyncEventRepository} from '../../../../src/domain/ports/repositories.js';
+import type {SyncEventRepository, ProductRepository} from '../../../../src/domain/ports/repositories.js';
 import type {SyncEvent} from '../../../../src/domain/entities/sync-event.js';
 
 type ProcessorFn = (job: {data: unknown}) => Promise<void>;
@@ -13,6 +13,13 @@ vi.mock('bullmq', () => ({
     capturedProcessor = processor;
     return {name: _name, close: vi.fn()};
   }),
+}));
+
+// Mock the workflow so the processor test stays isolated from ERP/ecommerce logic
+vi.mock('../../../../src/workflows/index.js', () => ({
+  syncProducts: vi.fn().mockResolvedValue({synced: 0, failed: 0}),
+  syncOrders: vi.fn().mockResolvedValue({synced: 0, failed: 0}),
+  syncInventory: vi.fn().mockResolvedValue({synced: 0, failed: 0}),
 }));
 
 function makeSyncEvent(overrides: Partial<SyncEvent> = {}): SyncEvent {
@@ -38,6 +45,16 @@ function makeMockSyncEvents(event?: Partial<SyncEvent>): SyncEventRepository {
   };
 }
 
+function makeMockProducts(): ProductRepository {
+  return {
+    upsert: vi.fn().mockResolvedValue({}),
+    findById: vi.fn(),
+    findByExternalId: vi.fn(),
+    findBySku: vi.fn(),
+    list: vi.fn(),
+  };
+}
+
 describe('createSyncProductsWorker processor', () => {
   beforeEach(() => {
     capturedProcessor = null;
@@ -46,10 +63,11 @@ describe('createSyncProductsWorker processor', () => {
 
   it('creates a SyncEvent and marks it success on happy path', async () => {
     const syncEvents = makeMockSyncEvents();
+    const products = makeMockProducts();
     const {createSyncProductsWorker} = await import(
       '../../../../src/workers/processors/sync-products.js'
     );
-    createSyncProductsWorker(syncEvents);
+    createSyncProductsWorker(syncEvents, products);
 
     expect(capturedProcessor).not.toBeNull();
     const job = {data: {externalId: 'ext-123', source: 'shopify', entityType: 'product'}};
@@ -68,6 +86,7 @@ describe('createSyncProductsWorker processor', () => {
 
   it('marks event as failed and re-throws when updateStatus(success) throws', async () => {
     const syncEvents = makeMockSyncEvents();
+    const products = makeMockProducts();
     // Make updateStatus succeed for 'failed' but fail for 'success'
     vi.mocked(syncEvents.updateStatus).mockImplementationOnce(async () => {
       throw new Error('DB error');
@@ -76,7 +95,7 @@ describe('createSyncProductsWorker processor', () => {
     const {createSyncProductsWorker} = await import(
       '../../../../src/workers/processors/sync-products.js'
     );
-    createSyncProductsWorker(syncEvents);
+    createSyncProductsWorker(syncEvents, products);
 
     const job = {data: {externalId: 'ext-123', source: 'shopify', entityType: 'product'}};
     await expect(capturedProcessor!(job)).rejects.toThrow('DB error');

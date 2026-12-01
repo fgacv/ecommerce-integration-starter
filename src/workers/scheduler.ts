@@ -1,5 +1,5 @@
 import type {Worker} from 'bullmq';
-import type {SyncEventRepository} from '../domain/ports/repositories.js';
+import type {Container} from '../config/container.js';
 import {
   createSyncProductsWorker,
   createSyncOrdersWorker,
@@ -12,16 +12,16 @@ export interface WorkerScheduler {
   stop(): Promise<void>;
 }
 
-export function createScheduler(syncEvents: SyncEventRepository): WorkerScheduler {
+export function createScheduler(container: Container): WorkerScheduler {
   let workers: Worker[] = [];
 
   return {
     async start() {
       workers = [
-        createSyncProductsWorker(syncEvents),
-        createSyncOrdersWorker(syncEvents),
-        createSyncInventoryWorker(syncEvents),
-        createReplayFailedWorker(syncEvents),
+        createSyncProductsWorker(container.syncEvents, container.products),
+        createSyncOrdersWorker(container.syncEvents, container.orders),
+        createSyncInventoryWorker(container.syncEvents, container.inventory),
+        createReplayFailedWorker(container.syncEvents),
       ];
 
       // Graceful shutdown on SIGTERM
