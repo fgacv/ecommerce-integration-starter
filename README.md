@@ -12,7 +12,6 @@
 - PostgreSQL 15 + Prisma 5 persistence with `@@unique([externalId, source])` idempotency
 - Rate limiting (100 req/min per IP), structured logging with sensitive-field redaction
 - Admin endpoints protected with timingSafeEqual Bearer token auth
-- GitLab CI/CD pipeline with Docker build, smoke test, and Registry cleanup
 
 ## Architecture
 
@@ -71,7 +70,7 @@ graph TD
 **1. Clone and install**
 
 ```bash
-git clone git@gitlab.com:felipe28/ecommerce-integration-starter.git
+git clone https://github.com/fgacv/ecommerce-integration-starter.git
 cd ecommerce-integration-starter
 yarn install
 ```

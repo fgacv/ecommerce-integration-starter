@@ -9,7 +9,7 @@
 ## Local setup
 
 ```bash
-git clone git@gitlab.com:felipe28/ecommerce-integration-starter.git
+git clone https://github.com/fgacv/ecommerce-integration-starter.git
 cd ecommerce-integration-starter
 yarn install
 cp .env.example .env        # fill in your credentials

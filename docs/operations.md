@@ -18,7 +18,7 @@ Practical reference for running, configuring, and operating the Ecommerce Integr
 
 ```bash
 # 1. Clone the repository
-git clone git@gitlab.com:felipe28/ecommerce-integration-starter.git
+git clone https://github.com/fgacv/ecommerce-integration-starter.git
 cd ecommerce-integration-starter
 
 # 2. Install dependencies
